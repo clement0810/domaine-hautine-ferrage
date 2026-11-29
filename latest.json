@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-11-29T15:31:00.253Z",
+  "generated_at": "2026-11-29T15:40:42.349Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-11-29T15:30:43.000Z",
-      "checked_at": "2026-11-29T15:30:51.778Z",
-      "age_seconds": 9,
+      "observed_at": "2026-11-29T15:40:18.000Z",
+      "checked_at": "2026-11-29T15:40:35.924Z",
+      "age_seconds": 18,
       "status": "recent",
-      "wind_speed_kmh": 2.8968192000000004,
+      "wind_speed_kmh": 3.218688,
       "wind_gust_kmh": 3.5405568000000005,
-      "wind_from_degrees": 171
+      "wind_from_degrees": 179
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-11-29T15:30:04.000Z",
-      "checked_at": "2026-11-29T15:30:52.087Z",
-      "age_seconds": 48,
+      "observed_at": "2026-11-29T15:40:05.000Z",
+      "checked_at": "2026-11-29T15:40:36.118Z",
+      "age_seconds": 31,
       "status": "recent",
-      "wind_speed_kmh": 5.4717696,
-      "wind_gust_kmh": 8.851392,
-      "wind_from_degrees": 164
+      "wind_speed_kmh": 4.6670976,
+      "wind_gust_kmh": 8.04672,
+      "wind_from_degrees": 159
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-11-29T15:30:42.000Z",
-      "checked_at": "2026-11-29T15:30:52.322Z",
-      "age_seconds": 10,
+      "observed_at": "2026-11-29T15:40:30.000Z",
+      "checked_at": "2026-11-29T15:40:36.311Z",
+      "age_seconds": 6,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 248
+      "wind_from_degrees": 225
     }
   ]
 }
