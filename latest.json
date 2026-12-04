@@ -1,38 +1,38 @@
 {
-  "generated_at": "2026-12-04T12:50:42.014Z",
+  "generated_at": "2026-12-04T13:01:04.636Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-04T12:50:29.000Z",
-      "checked_at": "2026-12-04T12:50:35.127Z",
-      "age_seconds": 6,
+      "observed_at": "2026-12-04T13:00:43.000Z",
+      "checked_at": "2026-12-04T13:00:57.862Z",
+      "age_seconds": 15,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 199
+      "wind_from_degrees": 221
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-04T12:49:45.000Z",
-      "checked_at": "2026-12-04T12:50:35.405Z",
-      "age_seconds": 50,
+      "observed_at": "2026-12-04T12:59:45.000Z",
+      "checked_at": "2026-12-04T13:00:58.124Z",
+      "age_seconds": 73,
       "status": "recent",
-      "wind_speed_kmh": 5.149900800000001,
-      "wind_gust_kmh": 8.2076544,
-      "wind_from_degrees": 155
+      "wind_speed_kmh": 4.184294400000001,
+      "wind_gust_kmh": 6.5983104,
+      "wind_from_degrees": 145
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-04T12:50:30.000Z",
-      "checked_at": "2026-12-04T12:50:35.634Z",
-      "age_seconds": 6,
+      "observed_at": "2026-12-04T13:00:54.000Z",
+      "checked_at": "2026-12-04T13:00:58.303Z",
+      "age_seconds": 4,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
