@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-04T11:01:07.361Z",
+  "generated_at": "2026-12-04T11:10:49.442Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-04T11:00:49.000Z",
-      "checked_at": "2026-12-04T11:00:58.956Z",
-      "age_seconds": 10,
+      "observed_at": "2026-12-04T11:10:30.000Z",
+      "checked_at": "2026-12-04T11:10:41.858Z",
+      "age_seconds": 12,
       "status": "recent",
-      "wind_speed_kmh": 2.5749504000000005,
+      "wind_speed_kmh": 3.5405568000000005,
       "wind_gust_kmh": 3.5405568000000005,
-      "wind_from_degrees": 174
+      "wind_from_degrees": 141
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-04T10:59:46.000Z",
-      "checked_at": "2026-12-04T11:00:59.177Z",
-      "age_seconds": 73,
+      "observed_at": "2026-12-04T11:09:46.000Z",
+      "checked_at": "2026-12-04T11:10:42.099Z",
+      "age_seconds": 56,
       "status": "recent",
-      "wind_speed_kmh": 5.793638400000001,
-      "wind_gust_kmh": 8.851392,
+      "wind_speed_kmh": 4.6670976,
+      "wind_gust_kmh": 8.04672,
       "wind_from_degrees": 0
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-04T11:00:54.000Z",
-      "checked_at": "2026-12-04T11:00:59.381Z",
-      "age_seconds": 5,
+      "observed_at": "2026-12-04T11:10:30.000Z",
+      "checked_at": "2026-12-04T11:10:42.338Z",
+      "age_seconds": 12,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 338
+      "wind_from_degrees": 22
     }
   ]
 }
