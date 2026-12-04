@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-04T10:40:39.074Z",
+  "generated_at": "2026-12-04T10:50:43.607Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-04T10:40:21.000Z",
-      "checked_at": "2026-12-04T10:40:32.880Z",
-      "age_seconds": 12,
+      "observed_at": "2026-12-04T10:50:18.000Z",
+      "checked_at": "2026-12-04T10:50:36.504Z",
+      "age_seconds": 19,
       "status": "recent",
-      "wind_speed_kmh": 0,
-      "wind_gust_kmh": 0,
-      "wind_from_degrees": 195
+      "wind_speed_kmh": 2.8968192000000004,
+      "wind_gust_kmh": 3.5405568000000005,
+      "wind_from_degrees": 158
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-04T10:39:46.000Z",
-      "checked_at": "2026-12-04T10:40:33.141Z",
-      "age_seconds": 47,
+      "observed_at": "2026-12-04T10:49:46.000Z",
+      "checked_at": "2026-12-04T10:50:36.743Z",
+      "age_seconds": 51,
       "status": "recent",
-      "wind_speed_kmh": 3.3796224000000006,
-      "wind_gust_kmh": 6.5983104,
+      "wind_speed_kmh": 3.0577536,
+      "wind_gust_kmh": 5.793638400000001,
       "wind_from_degrees": 359
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-04T10:40:30.000Z",
-      "checked_at": "2026-12-04T10:40:33.296Z",
-      "age_seconds": 3,
+      "observed_at": "2026-12-04T10:50:30.000Z",
+      "checked_at": "2026-12-04T10:50:37.203Z",
+      "age_seconds": 7,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 315
+      "wind_from_degrees": 338
     }
   ]
 }
