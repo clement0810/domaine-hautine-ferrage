@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-06T07:01:00.120Z",
+  "generated_at": "2026-12-06T07:10:41.253Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-06T07:00:40.000Z",
-      "checked_at": "2026-12-06T07:00:51.706Z",
-      "age_seconds": 12,
+      "observed_at": "2026-12-06T07:10:15.000Z",
+      "checked_at": "2026-12-06T07:10:34.655Z",
+      "age_seconds": 20,
       "status": "recent",
-      "wind_speed_kmh": 0.32186880000000007,
+      "wind_speed_kmh": 1.1265408,
       "wind_gust_kmh": 1.7702784000000003,
-      "wind_from_degrees": 214
+      "wind_from_degrees": 247
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-06T06:59:39.000Z",
-      "checked_at": "2026-12-06T07:00:52.026Z",
-      "age_seconds": 73,
+      "observed_at": "2026-12-06T07:09:39.000Z",
+      "checked_at": "2026-12-06T07:10:34.907Z",
+      "age_seconds": 56,
       "status": "recent",
-      "wind_speed_kmh": 4.828032,
-      "wind_gust_kmh": 8.851392,
-      "wind_from_degrees": 106
+      "wind_speed_kmh": 6.5983104,
+      "wind_gust_kmh": 10.460736,
+      "wind_from_degrees": 113
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-06T07:00:43.000Z",
-      "checked_at": "2026-12-06T07:00:52.257Z",
-      "age_seconds": 9,
+      "observed_at": "2026-12-06T07:10:31.000Z",
+      "checked_at": "2026-12-06T07:10:35.087Z",
+      "age_seconds": 4,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 68
+      "wind_from_degrees": 45
     }
   ]
 }
