@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-09T05:01:04.266Z",
+  "generated_at": "2026-12-09T05:10:42.764Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-09T05:00:42.000Z",
-      "checked_at": "2026-12-09T05:00:55.006Z",
-      "age_seconds": 13,
+      "observed_at": "2026-12-09T05:10:31.000Z",
+      "checked_at": "2026-12-09T05:10:34.976Z",
+      "age_seconds": 4,
       "status": "recent",
-      "wind_speed_kmh": 0.804672,
-      "wind_gust_kmh": 1.7702784000000003,
-      "wind_from_degrees": 202
+      "wind_speed_kmh": 2.8968192000000004,
+      "wind_gust_kmh": 3.5405568000000005,
+      "wind_from_degrees": 194
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-09T04:59:30.000Z",
-      "checked_at": "2026-12-09T05:00:55.745Z",
-      "age_seconds": 86,
+      "observed_at": "2026-12-09T05:09:30.000Z",
+      "checked_at": "2026-12-09T05:10:35.324Z",
+      "age_seconds": 65,
       "status": "recent",
-      "wind_speed_kmh": 6.2764416,
-      "wind_gust_kmh": 9.656064,
+      "wind_speed_kmh": 5.4717696,
+      "wind_gust_kmh": 8.2076544,
       "wind_from_degrees": 2
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-09T05:00:43.000Z",
-      "checked_at": "2026-12-09T05:00:56.699Z",
-      "age_seconds": 14,
+      "observed_at": "2026-12-09T05:10:31.000Z",
+      "checked_at": "2026-12-09T05:10:35.541Z",
+      "age_seconds": 5,
       "status": "recent",
-      "wind_speed_kmh": 8.851392,
-      "wind_gust_kmh": 8.851392,
-      "wind_from_degrees": 270
+      "wind_speed_kmh": 4.6670976,
+      "wind_gust_kmh": 5.632704,
+      "wind_from_degrees": 248
     }
   ]
 }
