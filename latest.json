@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-11T11:50:43.760Z",
+  "generated_at": "2026-12-11T12:01:08.117Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-11T11:50:23.000Z",
-      "checked_at": "2026-12-11T11:50:35.633Z",
-      "age_seconds": 13,
+      "observed_at": "2026-12-11T12:00:43.000Z",
+      "checked_at": "2026-12-11T12:01:00.367Z",
+      "age_seconds": 17,
       "status": "recent",
-      "wind_speed_kmh": 5.4717696,
+      "wind_speed_kmh": 4.345228800000001,
       "wind_gust_kmh": 5.4717696,
-      "wind_from_degrees": 264
+      "wind_from_degrees": 241
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-11T11:49:21.000Z",
-      "checked_at": "2026-12-11T11:50:35.912Z",
-      "age_seconds": 75,
+      "observed_at": "2026-12-11T11:59:21.000Z",
+      "checked_at": "2026-12-11T12:01:00.815Z",
+      "age_seconds": 100,
       "status": "recent",
-      "wind_speed_kmh": 10.9435392,
-      "wind_gust_kmh": 21.0824064,
-      "wind_from_degrees": 288
+      "wind_speed_kmh": 12.391948800000002,
+      "wind_gust_kmh": 22.530816,
+      "wind_from_degrees": 295
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-11T11:50:30.000Z",
-      "checked_at": "2026-12-11T11:50:36.118Z",
-      "age_seconds": 6,
+      "observed_at": "2026-12-11T12:00:54.000Z",
+      "checked_at": "2026-12-11T12:01:00.999Z",
+      "age_seconds": 7,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 225
+      "wind_from_degrees": 270
     }
   ]
 }
