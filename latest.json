@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-16T08:10:41.913Z",
+  "generated_at": "2026-12-16T08:20:41.576Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-16T08:10:05.000Z",
-      "checked_at": "2026-12-16T08:10:34.281Z",
-      "age_seconds": 29,
+      "observed_at": "2026-12-16T08:20:28.000Z",
+      "checked_at": "2026-12-16T08:20:34.996Z",
+      "age_seconds": 7,
       "status": "recent",
-      "wind_speed_kmh": 2.0921472000000003,
-      "wind_gust_kmh": 3.5405568000000005,
-      "wind_from_degrees": 169
+      "wind_speed_kmh": 9.3341952,
+      "wind_gust_kmh": 11.104473600000002,
+      "wind_from_degrees": 134
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-16T08:09:01.000Z",
-      "checked_at": "2026-12-16T08:10:34.513Z",
+      "observed_at": "2026-12-16T08:19:01.000Z",
+      "checked_at": "2026-12-16T08:20:35.234Z",
       "age_seconds": 94,
       "status": "recent",
-      "wind_speed_kmh": 9.3341952,
-      "wind_gust_kmh": 20.2777344,
-      "wind_from_degrees": 153
+      "wind_speed_kmh": 9.656064,
+      "wind_gust_kmh": 17.8637184,
+      "wind_from_degrees": 155
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-16T08:10:30.000Z",
-      "checked_at": "2026-12-16T08:10:34.693Z",
+      "observed_at": "2026-12-16T08:20:30.000Z",
+      "checked_at": "2026-12-16T08:20:35.402Z",
       "age_seconds": 5,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 225
+      "wind_from_degrees": 248
     }
   ]
 }
