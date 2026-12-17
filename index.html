@@ -110,6 +110,12 @@
         min-height: 44px;
       }
 
+      .toolbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
       .view-menu {
         position: relative;
         z-index: 4;
@@ -204,6 +210,20 @@
       }
 
       .map-download:focus-visible { outline: 2px solid #315940; outline-offset: 2px; }
+      .map-update {
+        min-height: 44px;
+        border: 1px solid #9fa99b;
+        border-radius: 4px;
+        padding: 0.55rem 0.7rem;
+        background: #f9f7ef;
+        color: #29362e;
+        font: 600 0.8rem/1.2 system-ui, sans-serif;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .map-update:focus-visible { outline: 2px solid #315940; outline-offset: 2px; }
+      .map-update:disabled { opacity: 0.65; cursor: wait; }
       .print-legend,
       .print-attribution,
       .print-map-labels { display: none; }
@@ -718,6 +738,8 @@
       .dark-mode .menu-option:focus-visible { outline-color: #6ea983; }
       .dark-mode .map-download { border-color: #6ea983; background: #315940; }
       .dark-mode .map-download:focus-visible { outline-color: #6ea983; }
+      .dark-mode .map-update { border-color: #6ea983; background: #27272a; color: #f4f4f5; }
+      .dark-mode .map-update:focus-visible { outline-color: #6ea983; }
       .dark-mode .wind-advice { color: #e4e4e7; }
       .dark-mode .wind-advice-heading { color: #f4b77a; }
       .dark-mode .wind-advice-safe { color: #82d9a1; }
@@ -950,7 +972,10 @@
             <button class="menu-option" type="button" data-view-option="weather">Meteo</button>
           </div>
         </nav>
-        <a id="download-map" class="map-download" href="./downloads/Hautine-Ferrage-Jachtkaart.pdf" download="Hautine-Ferrage-Jachtkaart.pdf" aria-label="Download map as PDF" title="Download map as PDF">Download</a>
+        <div class="toolbar-actions">
+          <button id="update-app" class="map-update" type="button" aria-live="polite" title="Controleren op app-updates">App bijwerken</button>
+          <a id="download-map" class="map-download" href="./downloads/Hautine-Ferrage-Jachtkaart.pdf" download="Hautine-Ferrage-Jachtkaart.pdf" aria-label="Download map as PDF" title="Download map as PDF">Download</a>
+        </div>
       </div>
       <section id="map" class="view-panel" aria-label="Kaart">
         <div id="map-status" class="map-status" role="status" aria-live="polite">Gebiedskaart laden...</div>
@@ -1078,7 +1103,7 @@
         navigator.serviceWorker.register("./sw.js")
           .then(() => navigator.serviceWorker.ready)
           .then(async () => {
-            const cache = await caches.open("hunting-map-v56");
+            const cache = await caches.open("hunting-map-v57");
             const requiredFiles = [
               "./index.html",
               "./app.js",

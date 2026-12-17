@@ -146,7 +146,69 @@ const viewMenu = document.querySelector("#view-menu");
 const viewMenuToggle = document.querySelector("#view-menu-toggle");
 const viewMenuPanel = document.querySelector("#view-menu-panel");
 const downloadMapButton = document.querySelector("#download-map");
+const updateAppButton = document.querySelector("#update-app");
 const printLabelsElement = document.querySelector("#print-map-labels");
+let updateRequested = false;
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (updateRequested) window.location.reload();
+  });
+}
+
+updateAppButton.addEventListener("click", async () => {
+  updateAppButton.disabled = true;
+  updateAppButton.removeAttribute("title");
+  updateAppButton.textContent = "Controleren…";
+
+  if (!("serviceWorker" in navigator)) {
+    updateAppButton.disabled = false;
+    updateAppButton.textContent = "Niet beschikbaar";
+    updateAppButton.title = "Deze browser ondersteunt geen app-updates.";
+    return;
+  }
+
+  const serviceWorkerContainer = navigator.serviceWorker;
+  const currentController = serviceWorkerContainer.controller;
+  updateRequested = true;
+
+  try {
+    const registration = await serviceWorkerContainer.ready;
+    await registration.update();
+    const installingWorker = registration.installing ?? registration.waiting;
+
+    if (installingWorker) {
+      updateAppButton.textContent = "Installeren…";
+      installingWorker.addEventListener("statechange", () => {
+        if (installingWorker.state !== "redundant") return;
+        updateRequested = false;
+        updateAppButton.disabled = false;
+        updateAppButton.textContent = "Opnieuw proberen";
+        updateAppButton.title = "De update kon niet worden geïnstalleerd.";
+        console.error("Service worker update installation failed.");
+      });
+      return;
+    }
+
+    if (registration.active && registration.active !== currentController) {
+      window.location.reload();
+      return;
+    }
+
+    updateRequested = false;
+    updateAppButton.disabled = false;
+    updateAppButton.textContent = "App is actueel";
+    window.setTimeout(() => {
+      if (updateAppButton.textContent === "App is actueel") updateAppButton.textContent = "App bijwerken";
+    }, 4000);
+  } catch (error) {
+    updateRequested = false;
+    updateAppButton.disabled = false;
+    updateAppButton.textContent = "Opnieuw proberen";
+    updateAppButton.title = `Updatecontrole mislukt: ${error.message}`;
+    console.error("App update check failed:", error);
+  }
+});
 
 function setViewMenuOpen(isOpen) {
   viewMenuToggle.setAttribute("aria-expanded", String(isOpen));
