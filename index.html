@@ -190,6 +190,8 @@
       .menu-option[aria-current="page"] { background: #dce4d9; color: #21382b; }
 
       .map-download {
+        display: inline-flex;
+        align-items: center;
         min-height: 44px;
         border: 1px solid #9fa99b;
         border-radius: 4px;
@@ -198,10 +200,10 @@
         color: #fff;
         font: 600 0.85rem/1.2 system-ui, sans-serif;
         cursor: pointer;
+        text-decoration: none;
       }
 
       .map-download:focus-visible { outline: 2px solid #315940; outline-offset: 2px; }
-      .map-download:disabled { opacity: 0.55; cursor: wait; }
       .print-legend,
       .print-attribution,
       .print-map-labels { display: none; }
@@ -271,6 +273,45 @@
       .layer-option input { width: 18px; height: 18px; margin: 0; accent-color: #315940; }
       .layer-swatch { width: 1.5rem; border-top: 3px solid var(--layer-color); }
       .layer-swatch.is-dashed { border-top-style: dashed; }
+
+      .layer-legend {
+        display: grid;
+        gap: 0.3rem;
+        border-top: 1px solid #d5d9cd;
+        padding: 0.55rem 0.4rem 0.4rem;
+      }
+
+      .layer-legend-title {
+        margin: 0 0 0.1rem;
+        color: #536057;
+        font: 600 0.72rem/1.2 system-ui, sans-serif;
+      }
+
+      .layer-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 20px;
+        font-size: 0.75rem;
+      }
+
+      .layer-legend-line {
+        width: 1.5rem;
+        flex: 0 0 1.5rem;
+        border-top: 3px solid var(--legend-color);
+        filter: drop-shadow(0 0 1px #374151);
+      }
+
+      .layer-legend-line.is-dashed { border-top-style: dashed; }
+      .layer-legend-line.is-dotted { border-top-style: dotted; }
+
+      .layer-legend-marker {
+        width: 0.72rem;
+        height: 0.72rem;
+        flex: 0 0 0.72rem;
+        border: 1px solid #4b5563;
+        border-radius: 50%;
+      }
 
       .navigation-options {
         display: grid;
@@ -651,6 +692,8 @@
       .dark-mode .layer-menu,
       .dark-mode .hourly-item { background: #18181b; border-color: #52525b; color: #f4f4f5; }
       .dark-mode .layer-options { border-color: #3f3f46; }
+      .dark-mode .layer-legend { border-color: #3f3f46; }
+      .dark-mode .layer-legend-title { color: #d4d4d8; }
       .dark-mode .layer-option input { accent-color: #6ea983; }
       .dark-mode .layer-swatch[style*="a4adb6"] { border-color: #f8fafc; }
       .dark-mode .bottom-sheet-close { background: #27272a; color: #f4f4f5; }
@@ -907,7 +950,7 @@
             <button class="menu-option" type="button" data-view-option="weather">Meteo</button>
           </div>
         </nav>
-        <button id="download-map" class="map-download" type="button" aria-label="Download A3 PDF" title="Download map as A3 PDF" disabled>Download</button>
+        <a id="download-map" class="map-download" href="./downloads/Hautine-Ferrage-Jachtkaart.pdf" download="Hautine-Ferrage-Jachtkaart.pdf" aria-label="Download map as PDF" title="Download map as PDF">Download</a>
       </div>
       <section id="map" class="view-panel" aria-label="Kaart">
         <div id="map-status" class="map-status" role="status" aria-live="polite">Gebiedskaart laden...</div>
@@ -931,6 +974,12 @@
             <label class="layer-option"><input type="checkbox" data-map-layer="hautine-tracks" disabled><span class="layer-swatch is-dashed" style="--layer-color: #d97706" aria-hidden="true"></span>Bospaden</label>
             <label class="layer-option"><input type="checkbox" data-map-layer="hautine-roads" checked disabled><span class="layer-swatch" style="--layer-color: #a4adb6" aria-hidden="true"></span>Wegen</label>
             <label class="layer-option"><input type="checkbox" data-map-layer="hautine-railways" checked disabled><span class="layer-swatch is-dashed" style="--layer-color: #111827" aria-hidden="true"></span>Spoorwegen</label>
+          </div>
+          <div class="layer-legend" role="group" aria-label="Kaartlegende">
+            <p class="layer-legend-title">Legenda</p>
+            <div class="layer-legend-item"><span class="layer-legend-line is-dashed" style="--legend-color: #f59e0b" aria-hidden="true"></span>Chemin 4x4</div>
+            <div class="layer-legend-item"><span class="layer-legend-line" style="--legend-color: #ef233c" aria-hidden="true"></span>Lignes de tir</div>
+            <div class="layer-legend-item"><span class="layer-legend-line is-dotted" style="--legend-color: #ea580c" aria-hidden="true"></span>Direction des rabatteurs</div>
           </div>
         </details>
       </section>
@@ -1029,7 +1078,7 @@
         navigator.serviceWorker.register("./sw.js")
           .then(() => navigator.serviceWorker.ready)
           .then(async () => {
-            const cache = await caches.open("hunting-map-v55");
+            const cache = await caches.open("hunting-map-v56");
             const requiredFiles = [
               "./index.html",
               "./app.js",

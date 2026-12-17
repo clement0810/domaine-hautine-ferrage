@@ -1,4 +1,4 @@
-const CACHE_NAME = "hunting-map-v55";
+const CACHE_NAME = "hunting-map-v56";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",

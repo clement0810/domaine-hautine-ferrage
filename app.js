@@ -808,15 +808,6 @@ function restorePrintLayers() {
   printLabelsElement.replaceChildren();
 }
 
-downloadMapButton.addEventListener("click", async () => {
-  hideExcludedPrintLayers();
-  await new Promise((resolve) => {
-    map.once("render", resolve);
-    map.triggerRepaint();
-  });
-  layoutPrintLabels();
-  window.print();
-});
 window.addEventListener("beforeprint", hideExcludedPrintLayers);
 window.addEventListener("afterprint", restorePrintLayers);
 
@@ -1221,7 +1212,6 @@ map.on("load", async () => {
     });
 
     featuresLoaded = true;
-    downloadMapButton.disabled = false;
     setStatus(`Kaart gereed · ${featureCollection.features.length} locaties`);
     if (selectedMapId !== initialMapId) void loadSelectedMapData();
   } catch (error) {
