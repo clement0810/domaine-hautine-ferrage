@@ -1,4 +1,4 @@
-const CACHE_NAME = "hunting-map-v39";
+const CACHE_NAME = "hunting-map-v55";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
@@ -11,6 +11,8 @@ const FILES_TO_CACHE = [
   "./vendor/pmtiles/pmtiles.js",
   "./vendor/lineclip/index.js",
   "./data/hunting-data.geojson",
+  "./data/Posts_19_12.geojson",
+  "./data/direction_rabatteurs.geojson",
   "./data/terrain-summary.json",
   "./data/paths.geojson",
   "./images/stands/post_14.jpg",

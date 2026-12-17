@@ -26,6 +26,48 @@ function imageryTileBounds(bounds, zoom) {
   ];
 }
 
+function featureCollectionBounds(featureCollection) {
+  let west = Infinity;
+  let south = Infinity;
+  let east = -Infinity;
+  let north = -Infinity;
+
+  const visitCoordinates = (coordinates) => {
+    if (!Array.isArray(coordinates)) return;
+    if (typeof coordinates[0] === "number" && typeof coordinates[1] === "number") {
+      west = Math.min(west, coordinates[0]);
+      south = Math.min(south, coordinates[1]);
+      east = Math.max(east, coordinates[0]);
+      north = Math.max(north, coordinates[1]);
+      return;
+    }
+    for (const coordinate of coordinates) visitCoordinates(coordinate);
+  };
+
+  for (const feature of featureCollection.features) {
+    visitCoordinates(feature.geometry?.coordinates);
+  }
+
+  if (![west, south, east, north].every(Number.isFinite)) {
+    return [[MAP_BOUNDS.west, MAP_BOUNDS.south], [MAP_BOUNDS.east, MAP_BOUNDS.north]];
+  }
+  return [[west, south], [east, north]];
+}
+
+function getPointLabels(featureCollection) {
+  return featureCollection.features.flatMap((feature) => {
+    const name = feature.properties?.name;
+    if (typeof name !== "string" || !name.trim()) return [];
+    if (feature.geometry?.type === "Point") {
+      return [{ name: name.trim(), coordinates: feature.geometry.coordinates }];
+    }
+    if (feature.geometry?.type === "MultiPoint") {
+      return feature.geometry.coordinates.map((coordinates) => ({ name: name.trim(), coordinates }));
+    }
+    return [];
+  });
+}
+
 const statusElement = document.querySelector("#map-status");
 const setStatus = (message) => {
   statusElement.textContent = message;
@@ -94,6 +136,108 @@ const weatherCacheKey = "hautine_weather_cache";
 const stationFeedUrl = "https://raw.githubusercontent.com/clement0810/domaine-hautine-ferrage/wind-observations/latest.json";
 const stationCacheKey = "hautine_station_observations";
 const stationNames = { IHOUYE10: "Hour", IHOUYE15: "Herhet" };
+const mapDataUrls = {
+  current: "./data/hunting-data.geojson",
+  "battue-2026-12-19": "./data/Posts_19_12.geojson",
+};
+const mapDataCache = new Map();
+let selectedMapId = "battue-2026-12-19";
+const viewMenu = document.querySelector("#view-menu");
+const viewMenuToggle = document.querySelector("#view-menu-toggle");
+const viewMenuPanel = document.querySelector("#view-menu-panel");
+const downloadMapButton = document.querySelector("#download-map");
+const printLabelsElement = document.querySelector("#print-map-labels");
+
+function setViewMenuOpen(isOpen) {
+  viewMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  viewMenuToggle.setAttribute("aria-label", isOpen ? "Menu sluiten" : "Menu openen");
+  viewMenuPanel.hidden = !isOpen;
+}
+
+viewMenuToggle.addEventListener("click", () => {
+  setViewMenuOpen(viewMenuToggle.getAttribute("aria-expanded") !== "true");
+});
+for (const option of viewMenuPanel.querySelectorAll("[data-view-option]")) {
+  option.addEventListener("click", () => selectView(option.dataset.viewOption));
+}
+document.addEventListener("pointerdown", (event) => {
+  if (!viewMenu.contains(event.target)) setViewMenuOpen(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && viewMenuToggle.getAttribute("aria-expanded") === "true") {
+    setViewMenuOpen(false);
+    viewMenuToggle.focus();
+  }
+});
+
+function normalizeMapFeature(feature, mapId) {
+  const properties = { ...(feature.properties ?? {}) };
+  if (mapId === "battue-2026-12-19") {
+    if (feature.geometry?.type === "Point") {
+      const sourceName = properties.name || properties.Name || properties.Stand;
+      if (sourceName !== undefined && sourceName !== null) {
+        properties.name = String(sourceName).trim();
+        properties.type = /^parking\b/i.test(properties.name) ? "parking" : "stand";
+      }
+      if (properties.type === "stand") properties.marker_color = "#eab308";
+      else if (properties.type === "parking") properties.marker_color = "#2563eb";
+      else properties.marker_color ??= properties["marker-color"];
+    } else if (feature.geometry?.type === "LineString") {
+      const sourceName = properties.name ?? properties.Name;
+      if (typeof sourceName === "string") {
+        properties.name = sourceName.trim();
+        if (properties.name === "Chemin 4x4") properties.type = "battue_4x4";
+        else if (properties.name === "Schietlijn") properties.type = "battue_shooting_line";
+        else if (properties.name === "Direction Rabbateurs") {
+          properties.type = "beater_direction";
+          properties.visibility ??= true;
+        }
+      }
+    }
+  }
+  return {
+    ...feature,
+    properties: {
+      ...properties,
+      marker_color: properties.marker_color ?? markerColorForFeature({ ...feature, properties }),
+    },
+  };
+}
+
+function loadMapData(mapId) {
+  if (!mapDataCache.has(mapId)) {
+    const request = fetch(mapDataUrls[mapId])
+      .then((response) => {
+        if (!response.ok) throw new Error(`Locatiegegevens ophalen mislukt (${response.status})`);
+        return response.json();
+      })
+      .then(async (featureCollection) => {
+        let features = featureCollection.features;
+        if (mapId === "battue-2026-12-19") {
+          const directionsResponse = await fetch("./data/direction_rabatteurs.geojson");
+          if (!directionsResponse.ok) throw new Error(`Directions des rabatteurs ophalen mislukt (${directionsResponse.status})`);
+          const directions = await directionsResponse.json();
+          features = [
+            ...features.filter((feature) => {
+              const properties = feature.properties ?? {};
+              const name = String(properties.name ?? properties.Name ?? "").trim();
+              return feature.geometry?.type !== "LineString" || name !== "Direction Rabbateurs";
+            }),
+            ...directions.features,
+          ];
+        }
+        return {
+          ...featureCollection,
+          features: features.map((feature) => normalizeMapFeature(feature, mapId)),
+        };
+      });
+    mapDataCache.set(mapId, request);
+    request.catch(() => {
+      if (mapDataCache.get(mapId) === request) mapDataCache.delete(mapId);
+    });
+  }
+  return mapDataCache.get(mapId);
+}
 
 function describeWeather(code) {
   if (code === 0) return "Onbewolkt";
@@ -436,21 +580,24 @@ async function loadStationObservations() {
 
 function selectView(view) {
   const showWeather = view === "weather";
+  downloadMapButton.hidden = showWeather;
+  if (!showWeather) selectedMapId = view;
+  for (const option of viewMenuPanel.querySelectorAll("[data-view-option]")) {
+    if (option.dataset.viewOption === view) option.setAttribute("aria-current", "page");
+    else option.removeAttribute("aria-current");
+  }
+  setViewMenuOpen(false);
   document.querySelector("#map").hidden = showWeather;
   document.querySelector("#weather-panel").hidden = !showWeather;
-  document.querySelector("#map-tab").setAttribute("aria-selected", String(!showWeather));
-  document.querySelector("#weather-tab").setAttribute("aria-selected", String(showWeather));
   if (showWeather) {
     hideFeatureSheet();
     loadWeather();
     loadStationObservations();
   } else {
     map?.resize();
+    if (featuresLoaded) void loadSelectedMapData();
   }
 }
-
-document.querySelector("#map-tab").addEventListener("click", () => selectView("map"));
-document.querySelector("#weather-tab").addEventListener("click", () => selectView("weather"));
 
 function refreshVisibleStationObservations() {
   if (!document.hidden && !document.querySelector("#weather-panel").hidden) {
@@ -466,10 +613,14 @@ const maplibregl = globalThis.maplibregl;
 maplibregl.addProtocol("pmtiles", protocol.tile);
 
 const mapViewStorageKey = "hautine_map_view";
+let printBounds = [[MAP_BOUNDS.west, MAP_BOUNDS.south], [MAP_BOUNDS.east, MAP_BOUNDS.north]];
+let printLabelFeatures = [];
+let printCamera;
 let savedMapView;
 try {
   const view = JSON.parse(localStorage.getItem(mapViewStorageKey));
-  if (Number.isFinite(view?.longitude) && view.longitude >= -180 && view.longitude <= 180 &&
+  if (view?.mapId === selectedMapId &&
+      Number.isFinite(view.longitude) && view.longitude >= -180 && view.longitude <= 180 &&
       Number.isFinite(view.latitude) && Math.abs(view.latitude) <= 85 &&
       Number.isFinite(view.zoom) && view.zoom >= 12 && view.zoom <= 17) {
     savedMapView = view;
@@ -504,9 +655,11 @@ let mapViewSaveTimer;
 function saveMapView() {
   clearTimeout(mapViewSaveTimer);
   mapViewSaveTimer = undefined;
+  if (printCamera) return;
   const center = map.getCenter().wrap();
   try {
     localStorage.setItem(mapViewStorageKey, JSON.stringify({
+      mapId: selectedMapId,
       longitude: center.lng,
       latitude: center.lat,
       zoom: map.getZoom(),
@@ -524,6 +677,148 @@ window.addEventListener("pagehide", saveMapView);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) saveMapView();
 });
+
+let printLayerVisibility;
+let printDotRadius;
+let printMapSize;
+
+function layoutPrintLabels() {
+  printLabelsElement.replaceChildren();
+  const mapContainer = map.getContainer();
+  const mapWidth = mapContainer.clientWidth;
+  const mapHeight = mapContainer.clientHeight;
+  if (!mapWidth || !mapHeight || !printLabelFeatures.length) return;
+
+  const measureCanvas = document.createElement("canvas");
+  const measureContext = measureCanvas.getContext("2d");
+  measureContext.font = "700 13.333px system-ui, sans-serif";
+
+  const labels = printLabelFeatures.map((feature, index) => {
+    const point = map.project(feature.coordinates);
+    const width = Math.ceil(measureContext.measureText(feature.name).width + 10);
+    return {
+      ...feature,
+      index,
+      point,
+      width,
+      height: 20,
+      isParking: /^parking\b/i.test(feature.name),
+    };
+  }).sort((a, b) => Number(a.isParking) - Number(b.isParking) || a.index - b.index);
+
+  const placed = [];
+  const gap = 3;
+  for (const label of labels) {
+    const { x, y } = label.point;
+    const candidates = [
+      { left: x - label.width / 2, top: y + 9 },
+      { left: x - label.width / 2, top: y - label.height - 9 },
+      { left: x + 9, top: y - label.height / 2 },
+      { left: x - label.width - 9, top: y - label.height / 2 },
+      { left: x + 8, top: y + 8 },
+      { left: x - label.width - 8, top: y + 8 },
+      { left: x + 8, top: y - label.height - 8 },
+      { left: x - label.width - 8, top: y - label.height - 8 },
+    ].map((candidate) => ({
+      ...candidate,
+      right: candidate.left + label.width,
+      bottom: candidate.top + label.height,
+    }));
+
+    const isInBounds = (candidate) => candidate.left >= 2 && candidate.top >= 2
+      && candidate.right <= mapWidth - 2 && candidate.bottom <= mapHeight - 2;
+    const overlapsLabel = (candidate) => placed.some((other) =>
+      candidate.left < other.right + gap && candidate.right + gap > other.left
+      && candidate.top < other.bottom + gap && candidate.bottom + gap > other.top);
+    const overlapsMarker = (candidate) => labels.some((other) => {
+      if (other.index === label.index) return false;
+      const nearestX = Math.max(candidate.left, Math.min(other.point.x, candidate.right));
+      const nearestY = Math.max(candidate.top, Math.min(other.point.y, candidate.bottom));
+      return Math.hypot(other.point.x - nearestX, other.point.y - nearestY) < 9;
+    });
+    const position = candidates.find((candidate) => isInBounds(candidate)
+      && !overlapsLabel(candidate) && !overlapsMarker(candidate))
+      ?? candidates.find(isInBounds)
+      ?? candidates[0];
+    const element = document.createElement("span");
+    element.className = "print-map-label";
+    element.textContent = label.name;
+    element.style.left = `${position.left}px`;
+    element.style.top = `${position.top}px`;
+    printLabelsElement.append(element);
+    placed.push(position);
+  }
+}
+
+function hideExcludedPrintLayers() {
+  if (printLayerVisibility) return;
+  printCamera = {
+    center: map.getCenter(),
+    zoom: map.getZoom(),
+    bearing: map.getBearing(),
+    pitch: map.getPitch(),
+  };
+  printLayerVisibility = new Map();
+  for (const layerId of ["hautine-waterways", "hautine-tracks"]) {
+    if (!map.getLayer(layerId)) continue;
+    const visibility = map.getLayoutProperty(layerId, "visibility");
+    printLayerVisibility.set(layerId, visibility);
+    map.setLayoutProperty(layerId, "visibility", "none");
+  }
+  if (map.getLayer("hunting-dots")) {
+    printDotRadius = map.getPaintProperty("hunting-dots", "circle-radius");
+    map.setPaintProperty("hunting-dots", "circle-radius", 5);
+  }
+  if (map.getLayer("hunting-labels")) {
+    printLayerVisibility.set("hunting-labels", map.getLayoutProperty("hunting-labels", "visibility"));
+    map.setLayoutProperty("hunting-labels", "visibility", "none");
+  }
+  const mapContainer = map.getContainer();
+  printMapSize = { width: mapContainer.style.width, height: mapContainer.style.height };
+  mapContainer.style.width = "410mm";
+  mapContainer.style.height = "287mm";
+  map.resize();
+  map.fitBounds(
+    printBounds,
+    { padding: { top: 36, right: 36, bottom: 96, left: 36 }, bearing: 0, pitch: 0, duration: 0 },
+  );
+  layoutPrintLabels();
+}
+
+function restorePrintLayers() {
+  if (!printLayerVisibility) return;
+  for (const [layerId, visibility] of printLayerVisibility) {
+    if (map.getLayer(layerId)) map.setLayoutProperty(layerId, "visibility", visibility ?? "visible");
+  }
+  if (printDotRadius !== undefined && map.getLayer("hunting-dots")) {
+    map.setPaintProperty("hunting-dots", "circle-radius", printDotRadius);
+  }
+  printLayerVisibility = undefined;
+  printDotRadius = undefined;
+  const camera = printCamera;
+  printCamera = undefined;
+  if (camera) map.jumpTo(camera);
+  if (printMapSize) {
+    const mapContainer = map.getContainer();
+    mapContainer.style.width = printMapSize.width;
+    mapContainer.style.height = printMapSize.height;
+  }
+  printMapSize = undefined;
+  map.resize();
+  printLabelsElement.replaceChildren();
+}
+
+downloadMapButton.addEventListener("click", async () => {
+  hideExcludedPrintLayers();
+  await new Promise((resolve) => {
+    map.once("render", resolve);
+    map.triggerRepaint();
+  });
+  layoutPrintLabels();
+  window.print();
+});
+window.addEventListener("beforeprint", hideExcludedPrintLayers);
+window.addEventListener("afterprint", restorePrintLayers);
 
 const themeToggle = document.querySelector("#theme-toggle");
 const themeStorageKey = "hautine_dark_mode";
@@ -573,6 +868,24 @@ for (const eventType of ["pointerdown", "pointerup", "mousedown", "mouseup", "to
 }
 
 let featuresLoaded = false;
+async function loadSelectedMapData() {
+  const requestedMapId = selectedMapId;
+  try {
+    const featureCollection = await loadMapData(requestedMapId);
+    if (!featuresLoaded || selectedMapId !== requestedMapId) return;
+    map.getSource("hunting-data").setData(featureCollection);
+    printBounds = featureCollectionBounds(featureCollection);
+    printLabelFeatures = getPointLabels(featureCollection);
+    hideFeatureSheet();
+    setStatus(`Kaart gereed · ${featureCollection.features.length} locaties`);
+  } catch (error) {
+    console.error("Feature load error:", error);
+    if (selectedMapId === requestedMapId) {
+      setStatus(`Locaties laden mislukt: ${error.message}`);
+    }
+  }
+}
+
 map.on("error", (event) => {
   console.error("Map error:", event.error);
   if (!featuresLoaded) {
@@ -726,16 +1039,10 @@ map.on("load", async () => {
   map.resize();
   try {
     setStatus("Kaart geladen. Locaties ophalen...");
-    const response = await fetch("./data/hunting-data.geojson");
-    if (!response.ok) throw new Error(`Locatiegegevens ophalen mislukt (${response.status})`);
-    const featureCollection = await response.json();
-    featureCollection.features = featureCollection.features.map((feature) => ({
-      ...feature,
-      properties: {
-        ...(feature.properties ?? {}),
-        marker_color: markerColorForFeature(feature),
-      },
-    }));
+    const initialMapId = selectedMapId;
+    const featureCollection = await loadMapData(initialMapId);
+    printBounds = featureCollectionBounds(featureCollection);
+    printLabelFeatures = getPointLabels(featureCollection);
 
     map.addSource("hautine-paths", {
       type: "geojson",
@@ -800,6 +1107,7 @@ map.on("load", async () => {
       paint: { "line-color": "#d97706", "line-opacity": 0.65, "line-width": 2, "line-dasharray": [3, 2] },
     });
     for (const checkbox of document.querySelectorAll("[data-map-layer]")) {
+      map.setLayoutProperty(checkbox.dataset.mapLayer, "visibility", checkbox.checked ? "visible" : "none");
       checkbox.addEventListener("change", () => {
         map.setLayoutProperty(checkbox.dataset.mapLayer, "visibility", checkbox.checked ? "visible" : "none");
       });
@@ -831,7 +1139,7 @@ map.on("load", async () => {
       type: "line",
       source: "hunting-data",
       filter: ["==", ["get", "type"], "shooting_zone"],
-      paint: { "line-color": "#a64b34", "line-width": 2 },
+      paint: { "line-color": ["coalesce", ["get", "stroke"], "#a64b34"], "line-width": 2 },
     });
     map.addLayer({
       id: "approach-routes",
@@ -839,6 +1147,30 @@ map.on("load", async () => {
       source: "hunting-data",
       filter: ["==", ["get", "type"], "approach_route"],
       paint: { "line-color": "#315940", "line-width": 4, "line-dasharray": [1.5, 1] },
+    });
+    map.addLayer({
+      id: "battue-directions",
+      type: "line",
+      source: "hunting-data",
+      filter: ["all", ["==", ["get", "type"], "beater_direction"], ["==", ["get", "visibility"], true]],
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#ea580c", "line-opacity": 0.95, "line-width": 3, "line-dasharray": [1, 2] },
+    });
+    map.addLayer({
+      id: "battue-chemin-4x4",
+      type: "line",
+      source: "hunting-data",
+      filter: ["==", ["get", "type"], "battue_4x4"],
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#f59e0b", "line-width": 3.5, "line-dasharray": [2, 1.5] },
+    });
+    map.addLayer({
+      id: "battue-schietlijn",
+      type: "line",
+      source: "hunting-data",
+      filter: ["==", ["get", "type"], "battue_shooting_line"],
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": "#ef233c", "line-width": 3 },
     });
     map.addLayer({
       id: "hunting-dots",
@@ -874,7 +1206,7 @@ map.on("load", async () => {
       },
     });
 
-    for (const layerId of ["hunting-dots", "hunting-labels", "approach-routes", "shooting-zone-fill", "shooting-zone-outline"]) {
+    for (const layerId of ["hunting-dots", "hunting-labels", "approach-routes", "shooting-zone-fill", "shooting-zone-outline", "battue-chemin-4x4", "battue-schietlijn"]) {
       map.on("mouseenter", layerId, () => { map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", layerId, () => { map.getCanvas().style.cursor = ""; });
     }
@@ -889,7 +1221,9 @@ map.on("load", async () => {
     });
 
     featuresLoaded = true;
+    downloadMapButton.disabled = false;
     setStatus(`Kaart gereed · ${featureCollection.features.length} locaties`);
+    if (selectedMapId !== initialMapId) void loadSelectedMapData();
   } catch (error) {
     console.error("Feature load error:", error);
     setStatus(`Locaties laden mislukt: ${error.message}`);

@@ -31,7 +31,7 @@
         min-height: 0;
         margin: 0;
         display: grid;
-        grid-template-rows: auto minmax(0, 1fr) auto auto;
+        grid-template-rows: auto minmax(0, 1fr) auto;
         overflow: hidden;
         background:
           linear-gradient(135deg, rgb(255 255 255 / 45%), transparent 58%),
@@ -95,14 +95,120 @@
       }
 
       main {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 0.65rem;
         min-height: 0;
         overflow: hidden;
         padding: 0.8rem;
       }
 
+      .map-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+      }
+
+      .view-menu {
+        position: relative;
+        z-index: 4;
+        width: max-content;
+        min-height: 44px;
+      }
+
+      .menu-toggle {
+        display: grid;
+        width: 48px;
+        height: 44px;
+        place-items: center;
+        border: 1px solid #9fa99b;
+        border-radius: 4px;
+        background: #f9f7ef;
+        color: #29362e;
+        cursor: pointer;
+      }
+
+      .menu-toggle:focus-visible,
+      .menu-option:focus-visible { outline: 2px solid #315940; outline-offset: 2px; }
+
+      .menu-icon {
+        display: grid;
+        gap: 5px;
+      }
+
+      .menu-icon span {
+        width: 23px;
+        height: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transition: transform 150ms ease, opacity 150ms ease;
+      }
+
+      .menu-toggle[aria-expanded="true"] .menu-icon span:first-child { transform: translateY(7px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] .menu-icon span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+      .menu-panel {
+        position: absolute;
+        top: calc(100% + 0.4rem);
+        left: 0;
+        z-index: 5;
+        width: min(18rem, calc(100vw - 2rem));
+        border: 1px solid #b1b8a9;
+        border-radius: 4px;
+        background: #f9f7ef;
+        box-shadow: 0 6px 20px rgb(35 48 39 / 20%);
+      }
+
+      .menu-panel[hidden] { display: none; }
+
+      .menu-panel-title {
+        margin: 0;
+        border-bottom: 1px solid #d5d9cd;
+        padding: 0.65rem 0.75rem;
+        color: #536057;
+        font: 600 0.75rem/1.2 system-ui, sans-serif;
+      }
+
+      .menu-option {
+        display: block;
+        width: calc(100% - 0.5rem);
+        min-height: 44px;
+        margin: 0.25rem;
+        border: 0;
+        border-radius: 3px;
+        padding: 0.6rem 0.65rem;
+        background: transparent;
+        color: #202b25;
+        font: 0.9rem/1.2 system-ui, sans-serif;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .menu-option:hover,
+      .menu-option[aria-current="page"] { background: #dce4d9; color: #21382b; }
+
+      .map-download {
+        min-height: 44px;
+        border: 1px solid #9fa99b;
+        border-radius: 4px;
+        padding: 0.55rem 0.9rem;
+        background: #315940;
+        color: #fff;
+        font: 600 0.85rem/1.2 system-ui, sans-serif;
+        cursor: pointer;
+      }
+
+      .map-download:focus-visible { outline: 2px solid #315940; outline-offset: 2px; }
+      .map-download:disabled { opacity: 0.55; cursor: wait; }
+      .print-legend,
+      .print-attribution,
+      .print-map-labels { display: none; }
+
       #map {
         position: relative;
-        min-height: 300px;
+        min-height: 0;
         height: 100%;
         overflow: hidden;
         border: 1px solid #b1b8a9;
@@ -286,6 +392,12 @@
         font-size: 1rem;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+
+      .print-legend-contact {
+        border-left: 0.3mm solid #9ca3af;
+        padding-left: 3mm;
+        font-size: 9pt;
       }
 
       .bottom-sheet-close {
@@ -507,32 +619,6 @@
         font: 0.8rem/1.4 system-ui, sans-serif;
       }
 
-      .bottom-nav {
-        position: sticky;
-        bottom: 0;
-        z-index: 3;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.35rem;
-        padding: 0.45rem 0.65rem max(0.45rem, env(safe-area-inset-bottom));
-        border-top: 1px solid #c5c8bb;
-        background: #f4f3eb;
-      }
-
-      .nav-tab {
-        min-height: 48px;
-        border: 0;
-        border-radius: 4px;
-        background: transparent;
-        color: #435047;
-        font: 600 0.82rem/1.2 system-ui, sans-serif;
-      }
-
-      .nav-tab[aria-selected="true"] {
-        background: #dce4d9;
-        color: #21382b;
-      }
-
       footer {
         display: flex;
         flex-wrap: wrap;
@@ -550,12 +636,10 @@
       }
 
       .dark-mode header,
-      .dark-mode .bottom-nav,
       .dark-mode .bottom-sheet,
       .dark-mode .bottom-sheet-header,
       .dark-mode .weather-panel { background: #09090b; color: #f4f4f5; }
       .dark-mode #map { background: #09090b; border-color: #3f3f46; }
-      .dark-mode .bottom-nav,
       .dark-mode .bottom-sheet,
       .dark-mode .weather-current,
       .dark-mode .weather-fact,
@@ -581,11 +665,19 @@
       .dark-mode .hourly-rain,
       .dark-mode .forecast-table th,
       .dark-mode footer { color: #bcbcc4; }
+      .dark-mode .menu-toggle,
+      .dark-mode .menu-panel { border-color: #52525b; background: #18181b; color: #f4f4f5; }
+      .dark-mode .menu-panel-title { border-color: #3f3f46; color: #bcbcc4; }
+      .dark-mode .menu-option { color: #f4f4f5; }
+      .dark-mode .menu-option:hover,
+      .dark-mode .menu-option[aria-current="page"] { background: #27272a; color: #fff; }
+      .dark-mode .menu-toggle:focus-visible,
+      .dark-mode .menu-option:focus-visible { outline-color: #6ea983; }
+      .dark-mode .map-download { border-color: #6ea983; background: #315940; }
+      .dark-mode .map-download:focus-visible { outline-color: #6ea983; }
       .dark-mode .wind-advice { color: #e4e4e7; }
       .dark-mode .wind-advice-heading { color: #f4b77a; }
       .dark-mode .wind-advice-safe { color: #82d9a1; }
-      .dark-mode .nav-tab { color: #d4d4d8; }
-      .dark-mode .nav-tab[aria-selected="true"] { background: #27272a; color: #fff; }
       .dark-mode .weather-banner { background: #292016; color: #f5d7a4; }
       .dark-mode .weather-error { color: #fda4af; }
       .dark-mode .weather-svg-moon,
@@ -642,6 +734,149 @@
         main { padding: 1rem 1.5rem; }
         footer { padding-inline: 1.5rem; }
       }
+
+      @page {
+        size: A3 landscape;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          width: 420mm;
+          height: 297mm;
+          min-width: 0;
+          min-height: 0;
+          margin: 0;
+          overflow: hidden;
+          background: #fff;
+        }
+
+        body { display: block; }
+        header,
+        footer,
+        .map-toolbar,
+        #weather-panel,
+        #feature-bottom-sheet,
+        .map-status,
+        .layer-menu,
+        .maplibregl-ctrl-top-left,
+        .maplibregl-ctrl-top-right,
+        .maplibregl-ctrl-bottom-left,
+        .maplibregl-ctrl-bottom-right { display: none !important; }
+
+        main {
+          display: block;
+          width: 420mm;
+          height: 297mm;
+          margin: 0;
+          padding: 5mm;
+          overflow: hidden;
+        }
+
+        #map {
+          display: block !important;
+          width: 100%;
+          height: 100%;
+          min-height: 0;
+          border: 0;
+          break-inside: avoid;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        #map .maplibregl-canvas-container,
+        #map canvas {
+          width: 100% !important;
+          height: 100% !important;
+        }
+
+        .print-map-labels {
+          position: absolute;
+          z-index: 4;
+          inset: 0;
+          display: block;
+          overflow: hidden;
+          pointer-events: none;
+        }
+
+        .print-map-label {
+          position: absolute;
+          border: 0.25mm solid #111827;
+          border-radius: 1mm;
+          padding: 1px 4px;
+          background: rgb(255 255 255 / 96%);
+          color: #111827;
+          font: 700 10pt/1.1 system-ui, sans-serif;
+          white-space: nowrap;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .print-legend {
+          position: absolute;
+          z-index: 5;
+          right: 8mm;
+          bottom: 8mm;
+          left: 8mm;
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          gap: 3mm;
+          border: 0.3mm solid #fff;
+          border-radius: 2mm;
+          padding: 3mm 4mm;
+          background: rgb(0 0 0 / 94%);
+          color: #fff;
+          font: 10pt/1.2 system-ui, sans-serif;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .print-attribution {
+          position: absolute;
+          z-index: 5;
+          top: 4mm;
+          left: 8mm;
+          display: block;
+          border-radius: 1mm;
+          padding: 1mm 2mm;
+          background: rgb(255 255 255 / 88%);
+          color: #4b5563;
+          font: 6pt/1.2 system-ui, sans-serif;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+        .print-legend-item {
+          display: inline-flex;
+          flex: 0 0 auto;
+          align-items: center;
+          gap: 2mm;
+          white-space: nowrap;
+        }
+
+        .legend-line {
+          width: 12mm;
+          border-top: 1.2mm solid var(--legend-color);
+        }
+
+        .legend-line-road {
+          border-top-color: #fff;
+        }
+
+        .legend-line-dashed { border-top-style: dashed; }
+        .legend-line-dotted { border-top-style: dotted; }
+
+        .legend-marker {
+          display: block;
+          width: 4mm;
+          height: 4mm;
+          flex: 0 0 4mm;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
     </style>
   </head>
   <body>
@@ -660,13 +895,40 @@
     </header>
 
     <main>
+      <div class="map-toolbar">
+        <nav id="view-menu" class="view-menu" aria-label="Hoofdnavigatie">
+          <button id="view-menu-toggle" class="menu-toggle" type="button" aria-label="Menu openen" aria-controls="view-menu-panel" aria-expanded="false">
+            <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+          <div id="view-menu-panel" class="menu-panel" hidden>
+            <p class="menu-panel-title">Kaart / weergave</p>
+            <button class="menu-option" type="button" data-view-option="current">Huidige kaart</button>
+            <button class="menu-option" type="button" data-view-option="battue-2026-12-19" aria-current="page">Battue 19/12/2026</button>
+            <button class="menu-option" type="button" data-view-option="weather">Meteo</button>
+          </div>
+        </nav>
+        <button id="download-map" class="map-download" type="button" aria-label="Download A3 PDF" title="Download map as A3 PDF" disabled>Download</button>
+      </div>
       <section id="map" class="view-panel" aria-label="Kaart">
         <div id="map-status" class="map-status" role="status" aria-live="polite">Gebiedskaart laden...</div>
+        <div id="print-map-labels" class="print-map-labels" aria-hidden="true"></div>
+        <div class="print-legend" aria-label="Map legend">
+          <span class="print-legend-item"><span class="legend-line legend-line-road" aria-hidden="true"></span>Rues</span>
+          <span class="print-legend-item"><span class="legend-line legend-line-dashed" style="--legend-color: #f59e0b" aria-hidden="true"></span>Chemin 4x4</span>
+          <span class="print-legend-item"><svg class="legend-marker" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#eab308" stroke="#4b5563" stroke-width="1"/></svg>Poste Battue</span>
+          <span class="print-legend-item"><svg class="legend-marker" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#2563eb" stroke="#4b5563" stroke-width="1"/></svg>Parking</span>
+          <span class="print-legend-item"><span class="legend-line" style="--legend-color: #ef233c" aria-hidden="true"></span>Lignes de tir</span>
+          <span class="print-legend-item"><span class="legend-line legend-line-dotted" style="--legend-color: #ea580c" aria-hidden="true"></span>Direction des rabatteurs</span>
+          <span class="print-legend-item print-legend-contact">GSM Bernard; 475.46.84.34</span>
+          <span class="print-legend-item print-legend-contact">GSM Garde; 476.93 48.99</span>
+          <span class="print-legend-item print-legend-contact">GSM Serge; 472.59.20.20</span>
+        </div>
+        <div class="print-attribution">© SPW Wallonie · © OpenStreetMap contributors</div>
         <details class="layer-menu">
           <summary>Kaartlagen</summary>
           <div class="layer-options" role="group" aria-label="Kaartlagen">
-            <label class="layer-option"><input type="checkbox" data-map-layer="hautine-waterways" checked disabled><span class="layer-swatch" style="--layer-color: #3b82f6" aria-hidden="true"></span>Waterlopen</label>
-            <label class="layer-option"><input type="checkbox" data-map-layer="hautine-tracks" checked disabled><span class="layer-swatch is-dashed" style="--layer-color: #d97706" aria-hidden="true"></span>Bospaden</label>
+            <label class="layer-option"><input type="checkbox" data-map-layer="hautine-waterways" disabled><span class="layer-swatch" style="--layer-color: #3b82f6" aria-hidden="true"></span>Waterlopen</label>
+            <label class="layer-option"><input type="checkbox" data-map-layer="hautine-tracks" disabled><span class="layer-swatch is-dashed" style="--layer-color: #d97706" aria-hidden="true"></span>Bospaden</label>
             <label class="layer-option"><input type="checkbox" data-map-layer="hautine-roads" checked disabled><span class="layer-swatch" style="--layer-color: #a4adb6" aria-hidden="true"></span>Wegen</label>
             <label class="layer-option"><input type="checkbox" data-map-layer="hautine-railways" checked disabled><span class="layer-swatch is-dashed" style="--layer-color: #111827" aria-hidden="true"></span>Spoorwegen</label>
           </div>
@@ -736,10 +998,6 @@
       <span>Gebied Hautine-Ferrage</span>
       <span id="offline-status" role="status" aria-live="polite">Offline cache: preparing</span>
     </footer>
-    <nav class="bottom-nav" role="tablist" aria-label="Hoofdnavigatie">
-      <button id="map-tab" class="nav-tab" type="button" role="tab" aria-selected="true" aria-controls="map">Kaart</button>
-      <button id="weather-tab" class="nav-tab" type="button" role="tab" aria-selected="false" aria-controls="weather-panel">Meteo</button>
-    </nav>
     <script src="./vendor/maplibre-gl/maplibre-gl.js"></script>
     <script src="./vendor/pmtiles/pmtiles.js"></script>
     <script type="module" src="app.js"></script>
@@ -771,7 +1029,7 @@
         navigator.serviceWorker.register("./sw.js")
           .then(() => navigator.serviceWorker.ready)
           .then(async () => {
-            const cache = await caches.open("hunting-map-v39");
+            const cache = await caches.open("hunting-map-v55");
             const requiredFiles = [
               "./index.html",
               "./app.js",
@@ -783,6 +1041,8 @@
               "./vendor/pmtiles/pmtiles.js",
               "./vendor/lineclip/index.js",
               "./data/hunting-data.geojson",
+              "./data/Posts_19_12.geojson",
+              "./data/direction_rabatteurs.geojson",
               "./data/terrain-summary.json",
               "./data/paths.geojson",
               "./data/hautine_full.pmtiles.meta",
