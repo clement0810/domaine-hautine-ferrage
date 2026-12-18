@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-18T14:40:56.095Z",
+  "generated_at": "2026-12-18T14:50:41.289Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-18T14:40:29.000Z",
-      "checked_at": "2026-12-18T14:40:47.671Z",
-      "age_seconds": 19,
+      "observed_at": "2026-12-18T14:50:23.000Z",
+      "checked_at": "2026-12-18T14:50:34.061Z",
+      "age_seconds": 11,
       "status": "recent",
-      "wind_speed_kmh": 7.885785600000001,
+      "wind_speed_kmh": 8.2076544,
       "wind_gust_kmh": 11.104473600000002,
-      "wind_from_degrees": 200
+      "wind_from_degrees": 172
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-18T14:40:08.000Z",
-      "checked_at": "2026-12-18T14:40:48.282Z",
-      "age_seconds": 40,
+      "observed_at": "2026-12-18T14:50:15.000Z",
+      "checked_at": "2026-12-18T14:50:34.267Z",
+      "age_seconds": 19,
       "status": "recent",
-      "wind_speed_kmh": 12.2310144,
-      "wind_gust_kmh": 24.14016,
-      "wind_from_degrees": 182
+      "wind_speed_kmh": 12.5528832,
+      "wind_gust_kmh": 23.979225600000003,
+      "wind_from_degrees": 183
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-18T14:40:43.000Z",
-      "checked_at": "2026-12-18T14:40:48.706Z",
-      "age_seconds": 6,
+      "observed_at": "2026-12-18T14:50:31.000Z",
+      "checked_at": "2026-12-18T14:50:34.465Z",
+      "age_seconds": 3,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 270
+      "wind_from_degrees": 225
     }
   ]
 }
