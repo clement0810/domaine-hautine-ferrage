@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:10:53.643Z",
+  "generated_at": "2026-12-18T20:20:41.784Z",
   "source": "Weather Underground",
   "observations": [
     {
@@ -14,8 +14,15 @@
     },
     {
       "station_id": "IHOUYE4",
-      "status": "unavailable",
-      "error": "Missing or invalid UTC observation time"
+      "source": "Weather Underground public station page",
+      "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
+      "observed_at": "2026-12-18T19:25:43.000Z",
+      "checked_at": "2026-12-18T20:20:35.729Z",
+      "age_seconds": 3293,
+      "status": "stale",
+      "wind_speed_kmh": 11.4263424,
+      "wind_gust_kmh": 14.0012928,
+      "wind_from_degrees": 248
     }
   ]
 }
