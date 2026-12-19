@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-19T05:30:53.242Z",
+  "generated_at": "2026-12-19T05:40:45.861Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-19T05:30:36.000Z",
-      "checked_at": "2026-12-19T05:30:46.890Z",
-      "age_seconds": 11,
+      "observed_at": "2026-12-19T05:40:20.000Z",
+      "checked_at": "2026-12-19T05:40:38.380Z",
+      "age_seconds": 18,
       "status": "recent",
-      "wind_speed_kmh": 9.3341952,
+      "wind_speed_kmh": 8.690457600000002,
       "wind_gust_kmh": 11.104473600000002,
-      "wind_from_degrees": 205
+      "wind_from_degrees": 181
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-19T05:30:05.000Z",
-      "checked_at": "2026-12-19T05:30:47.173Z",
-      "age_seconds": 42,
+      "observed_at": "2026-12-19T05:40:05.000Z",
+      "checked_at": "2026-12-19T05:40:38.771Z",
+      "age_seconds": 34,
       "status": "recent",
-      "wind_speed_kmh": 18.0246528,
-      "wind_gust_kmh": 34.76183040000001,
-      "wind_from_degrees": 189
+      "wind_speed_kmh": 19.4730624,
+      "wind_gust_kmh": 34.1180928,
+      "wind_from_degrees": 183
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-19T05:30:42.000Z",
-      "checked_at": "2026-12-19T05:30:47.388Z",
-      "age_seconds": 5,
+      "observed_at": "2026-12-19T05:40:30.000Z",
+      "checked_at": "2026-12-19T05:40:39.085Z",
+      "age_seconds": 9,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 270
+      "wind_from_degrees": 248
     }
   ]
 }
