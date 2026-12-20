@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-20T04:40:40.498Z",
+  "generated_at": "2026-12-20T04:50:50.282Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-20T04:40:14.000Z",
-      "checked_at": "2026-12-20T04:40:34.184Z",
-      "age_seconds": 20,
+      "observed_at": "2026-12-20T04:50:28.000Z",
+      "checked_at": "2026-12-20T04:50:42.019Z",
+      "age_seconds": 14,
       "status": "recent",
-      "wind_speed_kmh": 9.0123264,
-      "wind_gust_kmh": 11.104473600000002,
-      "wind_from_degrees": 125
+      "wind_speed_kmh": 2.8968192000000004,
+      "wind_gust_kmh": 3.5405568000000005,
+      "wind_from_degrees": 176
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-20T04:40:01.000Z",
-      "checked_at": "2026-12-20T04:40:34.405Z",
-      "age_seconds": 33,
+      "observed_at": "2026-12-20T04:50:01.000Z",
+      "checked_at": "2026-12-20T04:50:42.419Z",
+      "age_seconds": 41,
       "status": "recent",
       "wind_speed_kmh": 11.7482112,
-      "wind_gust_kmh": 20.2777344,
-      "wind_from_degrees": 150
+      "wind_gust_kmh": 21.8870784,
+      "wind_from_degrees": 153
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-20T04:40:30.000Z",
-      "checked_at": "2026-12-20T04:40:34.584Z",
-      "age_seconds": 5,
+      "observed_at": "2026-12-20T04:50:30.000Z",
+      "checked_at": "2026-12-20T04:50:42.693Z",
+      "age_seconds": 13,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 248
+      "wind_from_degrees": 0
     }
   ]
 }
