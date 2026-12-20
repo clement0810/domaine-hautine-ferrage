@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-20T07:20:39.601Z",
+  "generated_at": "2026-12-20T07:30:54.546Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-20T07:20:30.000Z",
-      "checked_at": "2026-12-20T07:20:33.440Z",
-      "age_seconds": 3,
+      "observed_at": "2026-12-20T07:30:37.000Z",
+      "checked_at": "2026-12-20T07:30:47.268Z",
+      "age_seconds": 10,
       "status": "recent",
-      "wind_speed_kmh": 6.1,
-      "wind_gust_kmh": 7.2,
-      "wind_from_degrees": 125
+      "wind_speed_kmh": 10.460736,
+      "wind_gust_kmh": 13.0356864,
+      "wind_from_degrees": 127
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-20T07:20:00.000Z",
-      "checked_at": "2026-12-20T07:20:33.615Z",
-      "age_seconds": 34,
+      "observed_at": "2026-12-20T07:30:01.000Z",
+      "checked_at": "2026-12-20T07:30:47.449Z",
+      "age_seconds": 46,
       "status": "recent",
-      "wind_speed_kmh": 12.7,
-      "wind_gust_kmh": 26.4,
-      "wind_from_degrees": 151
+      "wind_speed_kmh": 12.2310144,
+      "wind_gust_kmh": 23.335488,
+      "wind_from_degrees": 148
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-20T07:20:30.000Z",
-      "checked_at": "2026-12-20T07:20:33.782Z",
-      "age_seconds": 4,
+      "observed_at": "2026-12-20T07:30:42.000Z",
+      "checked_at": "2026-12-20T07:30:47.704Z",
+      "age_seconds": 6,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 248
+      "wind_from_degrees": 338
     }
   ]
 }
