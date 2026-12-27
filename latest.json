@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-27T07:20:42.512Z",
+  "generated_at": "2026-12-27T07:31:05.311Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-27T07:20:29.000Z",
-      "checked_at": "2026-12-27T07:20:35.953Z",
-      "age_seconds": 7,
+      "observed_at": "2026-12-27T07:30:43.000Z",
+      "checked_at": "2026-12-27T07:30:57.763Z",
+      "age_seconds": 15,
       "status": "recent",
-      "wind_speed_kmh": 1.7702784000000003,
+      "wind_speed_kmh": 1.1265408,
       "wind_gust_kmh": 1.7702784000000003,
-      "wind_from_degrees": 219
+      "wind_from_degrees": 226
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-27T07:19:48.000Z",
-      "checked_at": "2026-12-27T07:20:36.124Z",
-      "age_seconds": 48,
+      "observed_at": "2026-12-27T07:29:48.000Z",
+      "checked_at": "2026-12-27T07:30:58.127Z",
+      "age_seconds": 70,
       "status": "recent",
-      "wind_speed_kmh": 14.0012928,
-      "wind_gust_kmh": 25.749504,
-      "wind_from_degrees": 262
+      "wind_speed_kmh": 12.07008,
+      "wind_gust_kmh": 21.8870784,
+      "wind_from_degrees": 263
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-27T07:20:30.000Z",
-      "checked_at": "2026-12-27T07:20:36.309Z",
-      "age_seconds": 6,
+      "observed_at": "2026-12-27T07:30:54.000Z",
+      "checked_at": "2026-12-27T07:30:58.608Z",
+      "age_seconds": 5,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 202
+      "wind_from_degrees": 225
     }
   ]
 }
