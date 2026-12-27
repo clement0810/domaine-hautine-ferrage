@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-27T04:31:01.052Z",
+  "generated_at": "2026-12-27T04:40:44.989Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-27T04:30:43.000Z",
-      "checked_at": "2026-12-27T04:30:52.650Z",
-      "age_seconds": 10,
+      "observed_at": "2026-12-27T04:40:33.000Z",
+      "checked_at": "2026-12-27T04:40:37.193Z",
+      "age_seconds": 4,
       "status": "recent",
-      "wind_speed_kmh": 4.345228800000001,
+      "wind_speed_kmh": 4.02336,
       "wind_gust_kmh": 5.4717696,
-      "wind_from_degrees": 220
+      "wind_from_degrees": 229
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-27T04:29:49.000Z",
-      "checked_at": "2026-12-27T04:30:52.985Z",
-      "age_seconds": 64,
+      "observed_at": "2026-12-27T04:39:49.000Z",
+      "checked_at": "2026-12-27T04:40:37.477Z",
+      "age_seconds": 48,
       "status": "recent",
-      "wind_speed_kmh": 9.656064,
-      "wind_gust_kmh": 17.2199808,
-      "wind_from_degrees": 251
+      "wind_speed_kmh": 11.587276800000001,
+      "wind_gust_kmh": 19.4730624,
+      "wind_from_degrees": 255
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-27T04:30:42.000Z",
-      "checked_at": "2026-12-27T04:30:53.311Z",
-      "age_seconds": 11,
+      "observed_at": "2026-12-27T04:40:30.000Z",
+      "checked_at": "2026-12-27T04:40:37.944Z",
+      "age_seconds": 8,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 270
+      "wind_from_degrees": 202
     }
   ]
 }
