@@ -1,41 +1,41 @@
 {
-  "generated_at": "2026-12-29T07:50:50.080Z",
+  "generated_at": "2026-12-29T08:01:08.352Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-29T07:50:21.000Z",
-      "checked_at": "2026-12-29T07:50:40.438Z",
-      "age_seconds": 19,
+      "observed_at": "2026-12-29T08:00:35.000Z",
+      "checked_at": "2026-12-29T08:00:58.678Z",
+      "age_seconds": 24,
       "status": "recent",
       "wind_speed_kmh": 3.218688,
       "wind_gust_kmh": 3.5405568000000005,
-      "wind_from_degrees": 224
+      "wind_from_degrees": 205
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-29T07:49:40.000Z",
-      "checked_at": "2026-12-29T07:50:40.767Z",
-      "age_seconds": 61,
+      "observed_at": "2026-12-29T07:59:40.000Z",
+      "checked_at": "2026-12-29T08:00:58.953Z",
+      "age_seconds": 79,
       "status": "recent",
-      "wind_speed_kmh": 13.1966208,
-      "wind_gust_kmh": 24.14016,
-      "wind_from_degrees": 253
+      "wind_speed_kmh": 12.874752,
+      "wind_gust_kmh": 23.335488,
+      "wind_from_degrees": 254
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-29T07:50:30.000Z",
-      "checked_at": "2026-12-29T07:50:40.991Z",
-      "age_seconds": 11,
+      "observed_at": "2026-12-29T08:00:54.000Z",
+      "checked_at": "2026-12-29T08:00:59.219Z",
+      "age_seconds": 5,
       "status": "recent",
-      "wind_speed_kmh": 0,
-      "wind_gust_kmh": 0,
+      "wind_speed_kmh": 6.437376,
+      "wind_gust_kmh": 6.759244800000001,
       "wind_from_degrees": 270
     }
   ]
