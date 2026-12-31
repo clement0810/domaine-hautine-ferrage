@@ -1,42 +1,42 @@
 {
-  "generated_at": "2026-12-31T18:21:05.983Z",
+  "generated_at": "2026-12-31T18:30:56.589Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2026-12-31T18:20:49.000Z",
-      "checked_at": "2026-12-31T18:20:58.063Z",
+      "observed_at": "2026-12-31T18:30:39.000Z",
+      "checked_at": "2026-12-31T18:30:48.230Z",
       "age_seconds": 9,
       "status": "recent",
-      "wind_speed_kmh": 8.2076544,
+      "wind_speed_kmh": 6.9201792,
       "wind_gust_kmh": 9.3341952,
-      "wind_from_degrees": 233
+      "wind_from_degrees": 217
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2026-12-31T18:19:29.000Z",
-      "checked_at": "2026-12-31T18:20:58.469Z",
-      "age_seconds": 89,
+      "observed_at": "2026-12-31T18:29:29.000Z",
+      "checked_at": "2026-12-31T18:30:48.531Z",
+      "age_seconds": 80,
       "status": "recent",
-      "wind_speed_kmh": 20.2777344,
-      "wind_gust_kmh": 37.6586496,
-      "wind_from_degrees": 251
+      "wind_speed_kmh": 17.8637184,
+      "wind_gust_kmh": 37.014912,
+      "wind_from_degrees": 249
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2026-12-31T18:20:55.000Z",
-      "checked_at": "2026-12-31T18:20:58.791Z",
-      "age_seconds": 4,
+      "observed_at": "2026-12-31T18:30:43.000Z",
+      "checked_at": "2026-12-31T18:30:48.789Z",
+      "age_seconds": 6,
       "status": "recent",
-      "wind_speed_kmh": 0,
-      "wind_gust_kmh": 0,
-      "wind_from_degrees": 292
+      "wind_speed_kmh": 11.7482112,
+      "wind_gust_kmh": 12.5528832,
+      "wind_from_degrees": 248
     }
   ]
 }
