@@ -1,42 +1,42 @@
 {
-  "generated_at": "2027-01-01T16:00:59.453Z",
+  "generated_at": "2027-01-01T16:10:38.284Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2027-01-01T16:00:48.000Z",
-      "checked_at": "2027-01-01T16:00:52.903Z",
-      "age_seconds": 5,
+      "observed_at": "2027-01-01T16:10:16.000Z",
+      "checked_at": "2027-01-01T16:10:30.212Z",
+      "age_seconds": 14,
       "status": "recent",
-      "wind_speed_kmh": 5.4717696,
+      "wind_speed_kmh": 4.02336,
       "wind_gust_kmh": 7.2420480000000005,
-      "wind_from_degrees": 217
+      "wind_from_degrees": 226
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2027-01-01T15:59:26.000Z",
-      "checked_at": "2027-01-01T16:00:53.121Z",
-      "age_seconds": 87,
+      "observed_at": "2027-01-01T16:09:27.000Z",
+      "checked_at": "2027-01-01T16:10:30.692Z",
+      "age_seconds": 64,
       "status": "recent",
-      "wind_speed_kmh": 6.2764416,
-      "wind_gust_kmh": 15.6106368,
-      "wind_from_degrees": 200
+      "wind_speed_kmh": 6.1155072,
+      "wind_gust_kmh": 16.576243200000004,
+      "wind_from_degrees": 6
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2027-01-01T16:00:42.000Z",
-      "checked_at": "2027-01-01T16:00:53.355Z",
-      "age_seconds": 11,
+      "observed_at": "2027-01-01T16:10:18.000Z",
+      "checked_at": "2027-01-01T16:10:31.258Z",
+      "age_seconds": 13,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 248
+      "wind_from_degrees": 315
     }
   ]
 }
