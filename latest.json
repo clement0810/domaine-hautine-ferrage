@@ -1,42 +1,42 @@
 {
-  "generated_at": "2027-01-02T09:30:52.709Z",
+  "generated_at": "2027-01-02T09:40:45.267Z",
   "source": "Weather Underground",
   "observations": [
     {
       "station_id": "IHOUYE10",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE10",
-      "observed_at": "2027-01-02T09:30:25.000Z",
-      "checked_at": "2027-01-02T09:30:43.802Z",
-      "age_seconds": 19,
+      "observed_at": "2027-01-02T09:40:31.000Z",
+      "checked_at": "2027-01-02T09:40:36.624Z",
+      "age_seconds": 6,
       "status": "recent",
-      "wind_speed_kmh": 0.804672,
-      "wind_gust_kmh": 1.7702784000000003,
-      "wind_from_degrees": 215
+      "wind_speed_kmh": 4.02336,
+      "wind_gust_kmh": 5.4717696,
+      "wind_from_degrees": 210
     },
     {
       "station_id": "IHOUYE15",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE15",
-      "observed_at": "2027-01-02T09:29:23.000Z",
-      "checked_at": "2027-01-02T09:30:44.101Z",
-      "age_seconds": 81,
+      "observed_at": "2027-01-02T09:39:24.000Z",
+      "checked_at": "2027-01-02T09:40:36.861Z",
+      "age_seconds": 73,
       "status": "recent",
-      "wind_speed_kmh": 6.2764416,
-      "wind_gust_kmh": 17.2199808,
-      "wind_from_degrees": 255
+      "wind_speed_kmh": 11.587276800000001,
+      "wind_gust_kmh": 26.3932416,
+      "wind_from_degrees": 261
     },
     {
       "station_id": "IHOUYE4",
       "source": "Weather Underground public station page",
       "source_url": "https://www.wunderground.com/dashboard/pws/IHOUYE4",
-      "observed_at": "2027-01-02T09:30:30.000Z",
-      "checked_at": "2027-01-02T09:30:44.333Z",
-      "age_seconds": 14,
+      "observed_at": "2027-01-02T09:40:30.000Z",
+      "checked_at": "2027-01-02T09:40:37.050Z",
+      "age_seconds": 7,
       "status": "recent",
       "wind_speed_kmh": 0,
       "wind_gust_kmh": 0,
-      "wind_from_degrees": 270
+      "wind_from_degrees": 202
     }
   ]
 }
